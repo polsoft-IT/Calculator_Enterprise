@@ -1,8 +1,8 @@
-# 🧮 Enterprise Calculator v2.1
+# 🧮 Enterprise Calculator v2.5.1
 
 **Professional engineering calculation environment with CAS (Computer Algebra System) capabilities.**
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://python.org) [![wxPython](https://img.shields.io/badge/wxPython-4.2%2B-4B8BBE)](https://wxpython.org) [![SymPy](https://img.shields.io/badge/SymPy-CAS%20Engine-3B5526)](https://sympy.org) [![License](https://img.shields.io/badge/License-Proprietary-red)]() [![Version](https://img.shields.io/badge/Version-2.1-blue)]()
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://python.org) [![wxPython](https://img.shields.io/badge/wxPython-4.2%2B-4B8BBE)](https://wxpython.org) [![SymPy](https://img.shields.io/badge/SymPy-CAS%20Engine-3B5526)](https://sympy.org) [![License](https://img.shields.io/badge/License-Proprietary-red)]() [![Version](https://img.shields.io/badge/Version-2.5.1-blue)]()
 
 ### 🖥️ Supported Platforms
 
@@ -63,13 +63,25 @@ python calculator.py
 |---|---|---|
 | wxPython | ≥ 4.2 | GUI framework |
 | SymPy | ≥ 1.12 | Symbolic mathematics / CAS engine |
-| Matplotlib | ≥ 3.7 | 2D graph plotting |
+| Matplotlib | ≥ 3.7 | 2D/3D graph plotting |
+| Requests | ≥ 2.25 | API integration (currencies, stocks) |
+| Numpy | ≥ 1.19 | Numerical computations |
 
 > All other imports are part of the Python standard library.
 
 ---
 
 ## 📖 Usage Guide
+
+### Keyboard Shortcuts
+
+**New Features:**
+- **Ctrl+C** - Copy result to clipboard
+- **Ctrl+V** - Paste from clipboard
+- **Ctrl+Z** - Restore last expression
+- **Ctrl+A** - Select all text
+- **Ctrl+X** - Cut result to clipboard
+- **Escape** - Clear input field
 
 ### Basic Arithmetic
 
@@ -108,6 +120,11 @@ Store values in named variables for reuse:
 a = 42
 b = a × 2        → 84
 ```
+
+**New Features:**
+- **Variable Manager** (Tools → Variable Manager) - GUI for managing custom variables
+- Add, view, and delete variables through an intuitive interface
+- Variables persist across calculations and can be saved in sessions
 
 ### Complex Numbers
 
@@ -148,9 +165,31 @@ x^2 - 4
 sqrt(x)
 ```
 
+**New Features:**
+- Choose from 5 different colors for your plots
+- Plot multiple functions on the same graph
+- Export graphs as high-resolution PNG files (300 DPI)
+- Clear all plots with one click
+
+### 3D Graphing
+
+**New Features:**
+- Surface plots for functions f(x,y)
+- Wireframe and contour visualization
+- Interactive 3D rotation and zoom
+- Customizable X and Y ranges
+- Color mapping with colorbars
+
 ---
 
 ## 🧩 Plugin System
+
+**New Features:**
+- **Plugin Marketplace** (Tools → Plugin Marketplace) - GUI for managing plugins
+- Browse available plugins and install with one click
+- View and uninstall installed plugins
+- Automatic plugin loading on startup
+- Sample plugins: Engineering Unit Converter, Financial Calculator, Physics Constants
 
 Place Python files in a `plugins/` directory at the project root. Each plugin must expose a `register_plugin(calculator)` function:
 
@@ -191,9 +230,25 @@ def register_plugin(calculator):
 
 Toggle between **Light** and **Dark** mode via **View → Dark Mode**.
 
+**New Features:**
+- **Custom Theme Colors** (View → Custom Theme Colors) - Customize background, text, and button colors
+- Color picker for each UI element
+- Reset to default theme option
+- Personalized color schemes
+
 ---
 
-## 📁 Project Structure
+## � History Features
+
+**New Features:**
+- **Step-by-Step Calculation Breakdown** - Double-click any history item to see detailed calculation steps
+- **Search/Filter History** - Real-time search in both floating and docked history panels
+- Supports filtering by expression, result, or any part of the calculation record
+- Calculation steps include operation type and intermediate values for better understanding
+
+---
+
+## �📁 Project Structure
 
 ```
 enterprise-calculator/
@@ -207,11 +262,119 @@ enterprise-calculator/
 
 ## 🗺️ Roadmap
 
-- 3D graphing support
-- Matrix operations UI
-- Equation solver mode
+- 3D graphing support ✅ (COMPLETED)
+- Matrix operations UI ✅ (COMPLETED)
+- Equation solver mode ✅ (COMPLETED)
 - Export to PDF
 - Multi-language interface
+
+---
+
+## 📋 Changelog
+
+### v2.5.1 (Current Release)
+
+**Major New Features:**
+
+**🌐 Online API Integration**
+- Currency Converter with real-time exchange rates (USD, EUR, GBP, PLN, JPY, CHF)
+- Stock Quotes viewer with price and change information
+- Weather Converter for temperature conversions
+- API caching system (1-hour timeout) for performance optimization
+
+**🔬 Advanced Math Functions**
+- ODE Solver for differential equations
+- Taylor Series and Maclaurin Series expansion
+- Definite Integrals with custom bounds
+- Complex number operations (real/imaginary parts, absolute value, argument, conjugate)
+
+**📊 3D Graphing**
+- Surface plots for functions f(x,y)
+- Wireframe and contour visualization
+- Interactive 3D rotation and zoom
+- Customizable X and Y ranges
+- Color mapping with colorbars
+
+**🧩 Enhanced Plugin System**
+- Plugin Marketplace GUI for managing plugins
+- One-click plugin installation
+- Browse available and installed plugins
+- Automatic plugin loading on startup
+
+**🤖 AI Assistant**
+- Pattern Recognition - analyze calculation patterns in history
+- Error Correction - detect and suggest fixes for common mistakes
+- Smart Suggestions - context-aware recommendations
+- Operation frequency analysis and statistics
+
+**💾 Session Management**
+- Auto-Save functionality (every 5 minutes)
+- Session recovery on startup with user confirmation
+- Saves history, variables, functions, memory, and current mode
+
+**🎨 UI/UX Improvements**
+- Custom Theme Colors with color picker
+- Recent Calculations panel with dock/undock functionality
+- Calculator Tape View with print option
+- CSV Export for history
+- Enhanced keyboard shortcuts
+
+**📦 New Dependencies**
+- Requests (API integration)
+- Numpy (numerical computations)
+
+### v2.1
+- Initial release with core calculator functionality
+- Multiple calculation modes (Standard, Scientific, Programmer, etc.)
+- CAS (Symbolic Algebra) support
+- 2D graphing
+- Basic plugin system
+
+---
+
+## 🌐 Online API Integration
+
+**New Features:**
+- **Currency Converter** (Tools → Currency Converter) - Real-time exchange rates
+- Supports USD, EUR, GBP, PLN, JPY, CHF with automatic rate updates
+- **Stock Quotes** (Tools → Stock Quotes) - View stock prices and changes
+- Simulated data for demo (production requires API key)
+- **Weather Converter** (Tools → Weather Converter) - Temperature conversions with weather context
+- API caching to reduce network calls (1-hour timeout)
+
+---
+
+## 🔬 Advanced Math Functions
+
+**New Features:**
+- **Advanced Math** (Tools → Advanced Math) - ODE Solver, Taylor/Maclaurin Series, Definite Integrals
+- Complex number operations (real/imaginary parts, absolute value, argument, conjugate)
+- Series expansion with customizable term count
+- Definite integration with custom bounds
+- Symbolic differential equation solving
+
+---
+
+## 🤖 AI Assistant
+
+**New Features:**
+- **AI Assistant** (Tools → AI Assistant) - Intelligent calculation assistance
+- **Pattern Recognition** - Analyze calculation patterns in history
+- **Error Correction** - Detect and suggest fixes for common mistakes
+- **Smart Suggestions** - Context-aware recommendations based on usage
+- Operation frequency analysis and number range statistics
+- Automatic error detection for parentheses, operators, and syntax
+
+---
+
+## 💾 Auto-Save & Session Recovery
+
+**New Features:**
+- **Auto-Save** (File → Auto-Save) - Automatic session saving every 5 minutes
+- Session recovery on startup with user confirmation
+- Saves history, variables, functions, memory, and current mode
+- Toggle auto-save on/off as needed
+- Prevents data loss from crashes or accidental closures
 
 ---
 
